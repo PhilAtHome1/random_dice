@@ -415,6 +415,7 @@
       answers.innerHTML = '';
       actions.innerHTML = '';
       fb.hidden = true;
+      $('qs-explain').hidden = true;
 
       if (s.answer === 'mc') {
         q.order.forEach((ai, i) => {
@@ -432,6 +433,7 @@
           fb.hidden = false;
           fb.className = 'qs-feedback ' + (q.result ? 'ok' : 'bad');
           fb.textContent = q.result ? 'Richtig! 🎉' : 'Leider falsch.';
+          renderExplanation(d);
           actions.appendChild(el('button', { class: 'primary big', text: continueLabel(q.result), onclick: () => resolve(q.result) }));
           requestAnimationFrame(() => actions.scrollIntoView({ block: 'nearest', behavior: 'smooth' }));
         }
@@ -440,12 +442,29 @@
         actions.appendChild(el('button', { class: 'primary big', text: 'Antwort zeigen', onclick: reveal }));
       } else {
         answers.appendChild(el('div', { class: 'qs-answer right solo', text: d.answers[0] }));
+        renderExplanation(d);
         actions.appendChild(el('p', { class: 'qs-judge', text: 'War deine Antwort richtig?' }));
         const row = el('div', { class: 'qs-judge-row' });
         row.appendChild(el('button', { class: 'judge bad', text: '✗ Falsch', onclick: () => resolve(false) }));
         row.appendChild(el('button', { class: 'judge ok', text: '✓ Richtig', onclick: () => resolve(true) }));
         actions.appendChild(row);
       }
+    }
+
+    // Erklärung mit Quellen (nach der Auflösung)
+    function renderExplanation(d) {
+      if (!d.explanation) return;
+      $('qs-explain').hidden = false;
+      $('qs-explain-text').textContent = d.explanation;
+      const box = $('qs-sources');
+      box.innerHTML = '';
+      if (!d.sources.length) return;
+      box.appendChild(document.createTextNode(d.sources.length > 1 ? 'Quellen: ' : 'Quelle: '));
+      d.sources.forEach((spec, i) => {
+        const { url, name } = QZ.parseSource(spec);
+        if (i) box.appendChild(document.createTextNode(' · '));
+        box.appendChild(el('a', { href: url, target: '_blank', rel: 'noopener noreferrer', title: url, text: `${name} ↗` }));
+      });
     }
 
     function continueLabel(correct) {

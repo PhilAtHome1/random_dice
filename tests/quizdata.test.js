@@ -32,6 +32,21 @@ test('keine doppelten Fragen', () => {
   }
 });
 
+test('jede Frage hat eine Erklärung und mindestens eine Quelle mit Prüfwort (keine Wikipedia)', () => {
+  for (const [cat, list] of Object.entries(QUIZ.questions)) {
+    list.forEach((x, i) => {
+      assert.ok(x.explanation.length >= 40, `${cat} #${i}: Erklärung fehlt/zu kurz: ${x.q}`);
+      assert.ok(x.sources.length >= 1, `${cat} #${i}: keine Quelle: ${x.q}`);
+      for (const s of x.sources) {
+        assert.ok(s.includes('~'), `${cat} #${i}: Quelle ohne Prüfwort: ${s}`);
+        const { url, name } = QUIZ.parseSource(s);
+        assert.ok(/^https:\/\//.test(url) && name, `${cat} #${i}: ungültige Quelle: ${s}`);
+        assert.ok(!/wikipedia/i.test(url), `${cat} #${i}: Wikipedia ist als Quelle nicht erwünscht`);
+      }
+    });
+  }
+});
+
 test('die richtige Antwort steht nicht schon in der Frage', () => {
   for (const [cat, list] of Object.entries(QUIZ.questions)) {
     for (const x of list) {

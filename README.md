@@ -52,11 +52,26 @@ Im Setup auf 👤 neben einem Namen tippen, dann spielt der Computer diesen Plat
   Nutzen (Punkte minus späterer Wert des Feldes, plus Bonus-Fortschritt). Im Schnitt ca. 238 Punkte bei 14 Runden.
 - **Leicht:** hält die häufigste Karte und trägt die meisten Punkte ein. Im Schnitt ca. 187 Punkte. Gewinner ist, wer nach den gewählten Runden die meisten Punkte hat.
 
-## Eigene Quizfragen ergänzen
+## Quizfragen, Erklärungen und Quellen
+
+Nach jeder Antwort zeigt das Quiz eine Erklärung mit Quellen-Link. Quellen sind
+redaktionelle Nachschlagewerke und Fachseiten (vor allem das wissen.de-Lexikon, außerdem
+Austria-Forum, LeMO, Nobelpreis-Stiftung, NASA, National Geographic, HISTORY, Projekt Gutenberg,
+Wiener Philharmoniker) – **keine Wikipedia**.
 
 Die Fragen liegen in `js/fragen/` (eine Datei pro Kategorie). Jede Zeile:
-`'Frage?|richtige Antwort|falsch|falsch|falsch',` – neue Zeilen **am Ende** der Liste anhängen.
-`node --test tests/*.test.js` prüft danach auf Formfehler und doppelte Fragen.
+
+    'Frage?|richtig|falsch|falsch|falsch|Erklärung|wd:artikel~Prüfwort~Prüfwort;weitere Quelle',
+
+- Quellen-Kürzel (`wd:`, `wdx:`, `af:`, `nobel:` …) stehen in `js/fragen/kategorien.js`, sonst volle https-Adresse.
+- **Prüfwörter** sind die Kernaussagen der Erklärung, wörtlich wie in der Quelle. Sie werden in der App nicht angezeigt.
+- Neue Fragen **am Ende** der Liste anhängen.
+
+Prüfen:
+
+- `node --test tests/*.test.js` – Formfehler, doppelte Fragen, fehlende Erklärung/Quelle
+- `python3 tools/quellen-pruefen.py` – ruft jede Quelle ab und prüft, ob alle Prüfwörter wirklich
+  im Quelltext stehen (braucht Internetzugang zu den Quellen-Seiten; `--neu` ignoriert den Zwischenspeicher)
 
 ## Entwicklung
 

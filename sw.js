@@ -1,7 +1,7 @@
 // Service Worker: hält die App offline verfügbar.
 // Bei Änderungen an den Dateien die Versionsnummer erhöhen.
-const CACHE = 'wuerfelbox-v6';
-const V = '?v=6';
+const CACHE = 'wuerfelbox-v7';
+const V = '?v=7';
 const FILES = [
   './',
   './index.html',

@@ -424,6 +424,14 @@ main {
 .judge.ok { background: var(--good); }
 .judge.bad { background: var(--danger); }
 
+.qs-explain {
+  margin: 14px 14px 0; padding: 12px 14px; border-radius: 14px;
+  background: var(--bg); border-left: 4px solid var(--accent);
+}
+.qs-explain-text { margin: 0; font-size: 15px; line-height: 1.45; -webkit-user-select: text; user-select: text; }
+.qs-sources { margin: 8px 0 0; font-size: 13px; color: var(--muted); }
+.qs-sources a { color: var(--accent); text-decoration: none; font-weight: 600; }
+
 .rank-row { display: flex; justify-content: space-between; padding: 8px 2px; border-bottom: 1px solid var(--surface-2); }
 .rank-row:last-child { border-bottom: none; }
 
