@@ -6,6 +6,11 @@ Web-App (PWA) fürs iPhone mit drei Modi:
 - **Würfelpoker** – 5 Würfel (9, 10, Bube, Dame, König, Ass), 1–8 Spieler, 1–14 Runden,
   bis zu 3 Würfe pro Zug mit Festhalten, Kniffel-Zettel mit automatischer Punktezählung.
   Jeder Platz kann auch vom **Computer** 🤖 gespielt werden (Stärke „Leicht“ oder „Schwer“)
+- **Quiz** – 6 Kategorien (Geografie, Geschichte, Wissenschaft & Natur, Sport & Freizeit,
+  Kunst & Literatur, Film/Musik/TV) mit über 500 Fragen, 1–6 Spieler, Antworten wahlweise
+  mit 4 Möglichkeiten oder offen mit Selbstbewertung:
+  - *Brettspiel:* würfeln, auf dem Ring ziehen, auf den Hauptfeldern Steine sammeln, mit allen 6 Steinen die Schlussfrage
+  - *Schnellspiel:* wer zuerst 15 (einstellbar 5–30) richtig hat, gewinnt – Runde wird zu Ende gespielt, bei Gleichstand Stechen
 - **Glücksrad** – eigene Einträge, wird gespeichert; optional wird der gezogene Eintrag aus dem Rad entfernt
 
 Alles läuft offline und speichert Einstellungen, Glücksrad-Einträge und ein laufendes Pokerspiel auf dem Gerät.
@@ -46,6 +51,12 @@ Im Setup auf 👤 neben einem Namen tippen, dann spielt der Computer diesen Plat
   über alle Neuwürfe (exakt, mit den restlichen Würfen) und wählt das Feld mit dem besten
   Nutzen (Punkte minus späterer Wert des Feldes, plus Bonus-Fortschritt). Im Schnitt ca. 238 Punkte bei 14 Runden.
 - **Leicht:** hält die häufigste Karte und trägt die meisten Punkte ein. Im Schnitt ca. 187 Punkte. Gewinner ist, wer nach den gewählten Runden die meisten Punkte hat.
+
+## Eigene Quizfragen ergänzen
+
+Die Fragen liegen in `js/fragen/` (eine Datei pro Kategorie). Jede Zeile:
+`'Frage?|richtige Antwort|falsch|falsch|falsch',` – neue Zeilen **am Ende** der Liste anhängen.
+`node --test tests/*.test.js` prüft danach auf Formfehler und doppelte Fragen.
 
 ## Entwicklung
 

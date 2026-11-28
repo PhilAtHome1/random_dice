@@ -71,6 +71,7 @@
     window.scrollTo(0, 0);
     if (id === 'view-wheel') Wheel.draw();
     if (id === 'view-poker') PokerUI.render();
+    QuizUI.render(); // blendet das Fragenblatt passend zum Reiter ein/aus
   }
   tabs.forEach((t) => t.addEventListener('click', () => showView(t.dataset.view)));
 
@@ -833,9 +834,13 @@
     return { init, draw };
   })();
 
+  // ================================================================ QUIZ (js/quiz.js)
+  const QuizUI = window.createQuizUI({ $, el, store, randInt, showOverlay });
+
   // ---------------------------------------------------------------- Start
   DiceUI.init();
   PokerUI.init();
+  QuizUI.init();
   Wheel.init();
   showView(store.get('tab', 'view-dice'));
 
