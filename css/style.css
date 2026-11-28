@@ -340,6 +340,15 @@ main {
 .cat-item { display: flex; align-items: center; gap: 8px; }
 .cat-dot { display: inline-block; width: 14px; height: 14px; border-radius: 50%; flex: 0 0 auto; vertical-align: -2px; }
 
+.cat-legend .cat-item {
+  display: flex; align-items: center; gap: 8px; line-height: 1.25;
+  border: 2px solid var(--surface-2); background: var(--bg); color: var(--text);
+  border-radius: 12px; padding: 9px 10px; text-align: left; font-size: 14px; opacity: .55;
+}
+.cat-legend .cat-item.on { border-color: var(--accent); opacity: 1; }
+.cat-count { font-size: 13px; color: var(--good); font-weight: 700; }
+.cat-count.bad { color: var(--danger); }
+
 .quiz-players { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 8px; scrollbar-width: none; }
 .quiz-players::-webkit-scrollbar { display: none; }
 .qp {

@@ -6,8 +6,9 @@ Web-App (PWA) fürs iPhone mit drei Modi:
 - **Würfelpoker** – 5 Würfel (9, 10, Bube, Dame, König, Ass), 1–8 Spieler, 1–14 Runden,
   bis zu 3 Würfe pro Zug mit Festhalten, Kniffel-Zettel mit automatischer Punktezählung.
   Jeder Platz kann auch vom **Computer** 🤖 gespielt werden (Stärke „Leicht“ oder „Schwer“)
-- **Quiz** – 6 Kategorien (Geografie, Geschichte, Wissenschaft & Natur, Sport & Freizeit,
-  Kunst & Literatur, Film/Musik/TV) mit über 500 Fragen, 1–6 Spieler, Antworten wahlweise
+- **Quiz** – 8 Kategorien (Geografie, Geschichte, Wissenschaft & Natur, Sport & Freizeit,
+  Kunst & Literatur, Musik & Klassik, Popkultur & Hollywood, Alltagsgegenstände) mit 681 Fragen;
+  pro Spiel werden im Setup 6 davon gewählt. 1–6 Spieler, Antworten wahlweise
   mit 4 Möglichkeiten oder offen mit Selbstbewertung:
   - *Brettspiel:* würfeln, auf dem Ring ziehen, auf den Hauptfeldern Steine sammeln, mit allen 6 Steinen die Schlussfrage
   - *Schnellspiel:* wer zuerst 15 (einstellbar 5–30) richtig hat, gewinnt – Runde wird zu Ende gespielt, bei Gleichstand Stechen

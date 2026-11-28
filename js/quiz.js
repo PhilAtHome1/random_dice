@@ -6,7 +6,11 @@
     const QZ = root.QUIZ;
     const L = root.QuizLogic;
     const D3 = root.Dice3D;
-    const CATS = QZ.categories;
+    const ALL = QZ.categories; // alle 8 Kategorien
+    const SLOTS = L.CATS; // pro Spiel genau 6
+    const DEFAULT_CATS = ['geo', 'hist', 'sci', 'sport', 'pop', 'alltag'].map((id) => ALL.findIndex((c) => c.id === id));
+    // Kategorien des aktuellen Spiels (Platz 0–5 -> Kategorie). Brett, Steine und Würfel nutzen die Plätze.
+    let CATS = ALL.slice(0, SLOTS);
     const NS = 'http://www.w3.org/2000/svg';
     const MAX_PLAYERS = 6;
 
@@ -16,6 +20,9 @@
     };
     let s = Object.assign({}, defaults, store.get('quiz', {}));
     s.setup = Object.assign({}, defaults.setup, s.setup);
+    if (!Array.isArray(s.setup.cats) || s.setup.cats.length !== SLOTS) s.setup.cats = DEFAULT_CATS.slice();
+    // Spielstand aus älterer Version: damals waren es fest die ersten 6 Kategorien
+    if (s.phase !== 'setup' && !Array.isArray(s.cats)) s.cats = [0, 1, 2, 3, 4, 5];
     const save = () => store.set('quiz', s);
     let busy = false;
     let boardDie = null;
@@ -74,9 +81,41 @@
       });
       const legend = $('quiz-legend');
       legend.innerHTML = '';
-      CATS.forEach((c) => legend.appendChild(el('div', { class: 'cat-item' }, [
-        el('span', { class: 'cat-dot', style: `background:${c.color}` }), `${c.emoji} ${c.name}`,
-      ])));
+      ALL.forEach((c, i) => {
+        const on = st.cats.includes(i);
+        legend.appendChild(el('button', {
+          class: 'cat-item' + (on ? ' on' : ''), 'aria-pressed': String(on), onclick: () => toggleCat(i),
+        }, [el('span', { class: 'cat-dot', style: `background:${c.color}` }), `${c.emoji} ${c.name}`]));
+      });
+      const n = st.cats.length;
+      $('quiz-cat-count').textContent = `${n} von ${SLOTS} gewählt`;
+      $('quiz-cat-count').classList.toggle('bad', n !== SLOTS);
+      $('quiz-start').disabled = n !== SLOTS;
+      $('quiz-start').textContent = n === SLOTS ? 'Quiz starten' : `Bitte genau ${SLOTS} Kategorien wählen`;
+    }
+
+    function toggleCat(i) {
+      const list = s.setup.cats;
+      if (list.includes(i)) list.splice(list.indexOf(i), 1);
+      else if (list.length < SLOTS) list.push(i);
+      else return;
+      list.sort((a, b) => a - b);
+      save();
+      renderSetup();
+    }
+
+    // Plätze 0–5 auf die Kategorien des laufenden Spiels abbilden
+    let dieKey = '';
+    function applyCats() {
+      const idx = s.phase === 'setup' ? s.setup.cats : s.cats;
+      if (idx.length !== SLOTS) return;
+      CATS = idx.map((i) => ALL[i]);
+      const key = idx.join(',');
+      if (key !== dieKey) {
+        dieKey = key;
+        catDie = D3.createCube(CATS.map((c) => `<div style="background:${c.color}">${c.emoji}</div>`), 'catface');
+        D3.setCube(catDie, randInt(SLOTS), false, 0, true);
+      }
     }
 
     function startGame(names) {
@@ -86,6 +125,7 @@
         setup: s.setup,
         mode: s.setup.mode,
         answer: s.setup.answer,
+        cats: s.setup.cats.slice(),
         players: names.map((name, i) => ({ name: (name || '').trim() || `Spieler ${i + 1}` })),
         current: 0,
         q: null,
@@ -518,6 +558,7 @@
 
     // ------------------------------------------------------------ Rendern
     function render() {
+      applyCats();
       $('quiz-setup').hidden = s.phase !== 'setup';
       $('quiz-board').hidden = !(s.phase === 'game' && s.mode === 'board');
       $('quiz-quick').hidden = !(s.phase === 'game' && s.mode === 'quick');
@@ -540,8 +581,6 @@
     function init() {
       boardDie = D3.createCube([1, 2, 3, 4, 5, 6].map((n) => D3.pipFace(n)), 'pipface');
       boardDie.classList.add('qb-die');
-      catDie = D3.createCube(CATS.map((c) => `<div style="background:${c.color}">${c.emoji}</div>`), 'catface');
-      D3.setCube(catDie, randInt(L.CATS), false, 0, true);
 
       document.querySelectorAll('#quiz-mode button').forEach((b) => b.addEventListener('click', () => {
         s.setup.mode = b.dataset.mode; save(); renderSetup();
