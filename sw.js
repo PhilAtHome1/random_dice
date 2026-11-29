@@ -1,7 +1,7 @@
 // Service Worker: hält die App offline verfügbar.
 // Bei Änderungen an den Dateien die Versionsnummer erhöhen.
-const CACHE = 'wuerfelbox-v8';
-const V = '?v=8';
+const CACHE = 'wuerfelbox-v9';
+const V = '?v=9';
 const FILES = [
   './',
   './index.html',
@@ -19,6 +19,8 @@ const FILES = [
   './js/fragen/medien.js' + V,
   './js/fragen/pop.js' + V,
   './js/fragen/alltag.js' + V,
+  './js/fragen/essen.js' + V,
+  './js/fragen/sehenswuerdigkeiten.js' + V,
   './js/quizlogic.js' + V,
   './js/quiz.js' + V,
   './js/app.js' + V,

@@ -49,6 +49,8 @@
       { id: 'media', name: 'Musik & Klassik', emoji: '🎵', color: '#ec4899' },
       { id: 'pop', name: 'Popkultur & Hollywood', emoji: '🍿', color: '#ef4444' },
       { id: 'alltag', name: 'Alltagsgegenstände', emoji: '🔧', color: '#14b8a6' },
+      { id: 'essen', name: 'Essen & Trinken', emoji: '🍝', color: '#84cc16' },
+      { id: 'sights', name: 'Sehenswürdigkeiten', emoji: '🗼', color: '#06b6d4' },
     ],
     SOURCES,
     parseSource,

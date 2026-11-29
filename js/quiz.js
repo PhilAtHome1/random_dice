@@ -6,7 +6,7 @@
     const QZ = root.QUIZ;
     const L = root.QuizLogic;
     const D3 = root.Dice3D;
-    const ALL = QZ.categories; // alle 8 Kategorien
+    const ALL = QZ.categories; // alle 10 Kategorien
     const SLOTS = L.CATS; // pro Spiel genau 6
     const DEFAULT_CATS = ['geo', 'hist', 'sci', 'sport', 'pop', 'alltag'].map((id) => ALL.findIndex((c) => c.id === id));
     // Kategorien des aktuellen Spiels (Platz 0–5 -> Kategorie). Brett, Steine und Würfel nutzen die Plätze.

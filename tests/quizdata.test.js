@@ -2,10 +2,10 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const QUIZ = require('../js/fragen/kategorien.js');
-for (const f of ['geografie', 'geschichte', 'wissenschaft', 'sport', 'kunst', 'medien', 'pop', 'alltag']) require(`../js/fragen/${f}.js`);
+for (const f of ['geografie', 'geschichte', 'wissenschaft', 'sport', 'kunst', 'medien', 'pop', 'alltag', 'essen', 'sehenswuerdigkeiten']) require(`../js/fragen/${f}.js`);
 
-test('8 Kategorien, jede mit mindestens 80 Fragen', () => {
-  assert.strictEqual(QUIZ.categories.length, 8);
+test('10 Kategorien, jede mit mindestens 80 Fragen', () => {
+  assert.strictEqual(QUIZ.categories.length, 10);
   for (const c of QUIZ.categories) {
     assert.ok((QUIZ.questions[c.id] || []).length >= 80, `${c.name}: ${(QUIZ.questions[c.id] || []).length}`);
   }
